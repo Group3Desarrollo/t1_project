@@ -1,0 +1,89 @@
+<div class="container">
+  <h2>T1 gestionar Alumnos</h2>
+
+  <form #formAlumno="ngForm" novalidate>
+
+    <div>
+      <label for="codigo">Código</label>
+      <input id="codigo" type="number" name="codigo" [(ngModel)]="alumnoAct.codigo" required />
+    </div>
+
+    <div>
+      <label for="nombre">Alumno</label>
+      <input id="nombre" type="text" name="nombre" [(ngModel)]="alumnoAct.nombre" required />
+    </div>
+
+    <div>
+      <label for="curso">Curso</label>
+      <select id="curso" name="curso" [(ngModel)]="alumnoAct.curso" required>
+        <option value="">-- Seleccione --</option>
+        <option *ngFor="let c of ['PHP','C#','Java','Python','Ruby']" [value]="c">{{ c }}</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="practicas">Prácticas (20%)</label>
+      <input id="practicas" type="number" name="practicas" [(ngModel)]="alumnoAct.practicas" min="0" max="20" required />
+    </div>
+
+    <div>
+      <label for="parcial">Parcial (40%)</label>
+      <input id="parcial" type="number" name="parcial" [(ngModel)]="alumnoAct.parcial" min="0" max="20" required />
+    </div>
+
+    <div>
+      <label for="final">Final (40%)</label>
+      <input id="final" type="number" name="final" [(ngModel)]="alumnoAct.final" min="0" max="20" required />
+    </div>
+
+   <div style="margin-top:8px;">
+  <button type="button" (click)="agregarAlumno()" [disabled]="modoEdicion || !formAlumno.form.valid">
+    Agregar
+  </button>
+
+  <button type="button" (click)="modificarAlumno()" [disabled]="!modoEdicion || !formAlumno.form.valid">
+    Modificar
+  </button>
+</div>
+
+  </form>
+
+  <hr />
+
+  <table border="1" cellpadding="6" cellspacing="0" style="width:100%; margin-top:12px;">
+    <thead>
+      <tr>
+        <th>Código</th>
+        <th>Nombre</th>
+        <th>Curso</th>
+        <th>Prácticas</th>
+        <th>Parcial</th>
+        <th>Final</th>
+        <th>Promedio</th>
+        <th>Condición</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let a of alumnos">
+        <td>{{ a.codigo }}</td>
+        <td>{{ a.nombre }}</td>
+        <td>{{ a.curso }}</td>
+        <td>{{ a.practicas }}</td>
+        <td>{{ a.parcial }}</td>
+        <td>{{ a.final }}</td>
+        <td>{{ a.promedio | number:'1.2-2' }}</td>
+        <td>{{ a.condicion }}</td>
+        <td>{{ a.estado }}</td>
+        <td>
+          <button (click)="seleccionarAlumno(a)">👆</button>
+          <button (click)="eliminarAlumno(a.codigo)">🗑️</button>
+        </td>
+      </tr>
+      <tr *ngIf="alumnos.length === 0">
+        <td colspan="10" style="text-align:center">No hay alumnos registrados</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
